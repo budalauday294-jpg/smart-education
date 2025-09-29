@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Compass - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dashboard-body">
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Career Compass</h1>
+            <nav class="nav">
+                <a href="#ai-assistant">AI Assistant</a>
+                <a href="#recommendations">Recommendations</a>
+                <a href="#aptitude-quiz">Aptitude Quiz</a>
+                <a href="#career-mapping">Career Paths</a>
+                <a href="#trending-courses">Trending Courses</a>
+                <a href="#colleges">Colleges</a>
+                <a href="#timeline">Timeline</a>
+                <a href="#" id="logoutButton">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- AI Robot Assistant Section -->
+        <section id="ai-assistant" class="section">
+            <div class="container">
+                <h2>AI Career Assistant</h2>
+                <p>Meet your personal AI career guide! Get personalized course suggestions and trending career paths.</p>
+                <div class="ai-assistant-container">
+                    <div class="robot-container">
+                        <div id="robot3d" class="robot-3d"></div>
+                        <div class="robot-controls">
+                            <button id="animateRobot" class="login-button">
+                                <i class="fas fa-robot"></i> Animate Assistant
+                            </button>
+                            <button id="speakRobot" class="login-button">
+                                <i class="fas fa-volume-up"></i> Get Suggestions
+                            </button>
+                            <button id="askRobot" class="login-button">
+                                <i class="fas fa-question"></i> Ask Career Question
+                            </button>
+                        </div>
+                    </div>
+                    <div class="robot-suggestions">
+                        <div class="suggestion-bubble">
+                            <div class="bubble-content">
+                                <h4>🤖 CareerBot:</h4>
+                                <p id="robotMessage">Hello! I'm your AI Career Assistant. Click below to get trending course suggestions!</p>
+                                <div id="trendingSuggestions" class="trending-suggestions"></div>
+                                <div class="quick-actions">
+                                    <button class="quick-action-btn" data-action="engineering">🚀 Engineering</button>
+                                    <button class="quick-action-btn" data-action="medical">🏥 Medical</button>
+                                    <button class="quick-action-btn" data-action="commerce">💼 Commerce</button>
+                                    <button class="quick-action-btn" data-action="arts">🎨 Arts</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Recommendations Section -->
+        <section id="recommendations" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>My Personalized Guidance</h2>
+                    <button id="refreshRecommendations" class="refresh-btn" title="Refresh Recommendations">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <p>Based on your profile and interests, here are some tailored suggestions.</p>
+                
+                <div class="recommendation-filters">
+                    <select id="recommendationType">
+                        <option value="all">All Recommendations</option>
+                        <option value="courses">Courses Only</option>
+                        <option value="colleges">Colleges Only</option>
+                        <option value="careers">Careers Only</option>
+                    </select>
+                    <select id="recommendationPriority">
+                        <option value="all">All Priority</option>
+                        <option value="high">High Priority</option>
+                        <option value="medium">Medium Priority</option>
+                    </select>
+                </div>
+                
+                <div id="recommendation-cards" class="card-grid">
+                    <!-- Recommendations will be loaded by JavaScript -->
+                </div>
+                
+                <div class="recommendation-stats">
+                    <div class="stat-card">
+                        <h4>Recommendation Score</h4>
+                        <div class="score-circle" data-score="85">85%</div>
+                        <p>Based on your profile match</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Best Match</h4>
+                        <p>Computer Science</p>
+                        <span class="match-badge">92% Match</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Aptitude Quiz Section -->
+        <section id="aptitude-quiz" class="section">
+            <div class="container">
+                <h2>Aptitude Quiz & Stream Suggestion</h2>
+                <p>Take our comprehensive quiz to discover your ideal career stream with detailed analysis.</p>
+                
+                <div class="quiz-progress" id="quizProgress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgressFill"></div>
+                    </div>
+                    <span id="quizProgressText">0% Complete</span>
+                </div>
+                
+                <div id="aptitude-results">
+                    <!-- Quiz will be loaded by JavaScript -->
+                </div>
+                
+                <div class="quiz-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span>10,000+ Students Tested</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>95% Accuracy Rate</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span>5-7 Minutes</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Enhanced Career Mapping Section -->
+        <section id="career-mapping" class="section">
+            <div class="container">
+                <h2>Course-to-Career Path Mapping</h2>
+                <p>Explore detailed career paths with salary insights, required skills, and growth opportunities.</p>
+                
+                <div class="career-filters">
+                    <input type="text" id="careerSearch" placeholder="Search careers...">
+                    <select id="careerField">
+                        <option value="">All Fields</option>
+                        <option value="technology">Technology</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="business">Business</option>
+                        <option value="creative">Creative</option>
+                    </select>
+                    <select id="careerSalary">
+                        <option value="">Any Salary</option>
+                        <option value="high">High Salary (₹10L+)</option>
+                        <option value="medium">Medium Salary (₹5-10L)</option>
+                    </select>
+                </div>
+                
+                <div id="career-paths" class="card-grid">
+                    <!-- Career paths will be loaded by JavaScript -->
+                </div>
+                
+                <div class="career-insights">
+                    <h3>Career Insights</h3>
+                    <div class="insight-cards">
+                        <div class="insight-card">
+                            <h4>🚀 Fastest Growing</h4>
+                            <p>AI & Machine Learning roles growing at 40% annually</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4>💼 Highest Demand</h4>
+                            <p>Data Scientists and Cloud Engineers most sought after</p>
+                        </div>
+                        <div class="insight-card">
+                            <h4>🎯 Emerging Fields</h4>
+                            <p>Cybersecurity and Sustainable Energy gaining traction</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Trending Courses Section -->
+        <section id="trending-courses" class="section">
+            <div class="container">
+                <h2>Trending Courses & Emerging Fields</h2>
+                <p>Discover the most in-demand courses with real-time market data and future projections.</p>
+                
+                <div class="market-indicators">
+                    <div class="indicator">
+                        <span class="indicator-label">IT Sector Growth</span>
+                        <span class="indicator-value positive">+12.5%</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-label">New Tech Jobs</span>
+                        <span class="indicator-value positive">+150K</span>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator-label">Avg. Salary Hike</span>
+                        <span class="indicator-value positive">+8.3%</span>
+                    </div>
+                </div>
+                
+                <div id="trending-courses-grid" class="card-grid">
+                    <!-- Trending courses loaded by JavaScript -->
+                </div>
+                
+                <div class="course-comparison" id="courseComparison">
+                    <h3>Course Comparison Tool</h3>
+                    <div id="comparisonContainer"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Colleges Section -->
+        <section id="colleges" class="section">
+            <div class="container">
+                <h2>Nearby Government Colleges</h2>
+                <p>Find the best colleges near you with detailed information about courses, fees, and placements.</p>
+                
+                <div class="college-controls">
+                    <button id="refreshLocation" class="login-button">
+                        <i class="fas fa-location-arrow"></i> Refresh Location
+                    </button>
+                    <select id="collegeFilter">
+                        <option value="all">All Colleges</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="medical">Medical</option>
+                        <option value="arts">Arts & Science</option>
+                        <option value="commerce">Commerce</option>
+                    </select>
+                    <select id="collegeRating">
+                        <option value="all">Any Rating</option>
+                        <option value="5">5 Stars</option>
+                        <option value="4">4+ Stars</option>
+                        <option value="3">3+ Stars</option>
+                    </select>
+                </div>
+                
+                <div class="location-status" id="locationStatus">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="locationText">Detecting your location...</span>
+                </div>
+                
+                <div id="collegeList" class="college-list">
+                    <!-- Colleges will be loaded by JavaScript -->
+                </div>
+                
+                <div class="college-stats">
+                    <div class="stat">
+                        <h4>Top College</h4>
+                        <p id="topCollege">Andhra Loyola College</p>
+                    </div>
+                    <div class="stat">
+                        <h4>Average Distance</h4>
+                        <p id="avgDistance">Calculating...</p>
+                    </div>
+                    <div class="stat">
+                        <h4>Colleges Found</h4>
+                        <p id="collegesCount">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Enhanced Timeline Section -->
+        <section id="timeline" class="section">
+            <div class="container">
+                <h2>Timeline & Important Dates</h2>
+                <p>Never miss important deadlines. Set reminders and track your application progress.</p>
+                
+                <div class="timeline-controls">
+                    <button id="addEvent" class="login-button">
+                        <i class="fas fa-plus"></i> Add Custom Event
+                    </button>
+                    <button id="exportTimeline" class="login-button">
+                        <i class="fas fa-download"></i> Export Timeline
+                    </button>
+                </div>
+                
+                <div class="timeline-filters">
+                    <button class="filter-btn active" data-filter="all">All Events</button>
+                    <button class="filter-btn" data-filter="admissions">Admissions</button>
+                    <button class="filter-btn" data-filter="exams">Exams</button>
+                    <button class="filter-btn" data-filter="scholarships">Scholarships</button>
+                    <button class="filter-btn" data-filter="custom">Custom</button>
+                </div>
+                
+                <div id="timeline-list" class="timeline-list">
+                    <!-- Timeline will be loaded by JavaScript -->
+                </div>
+                
+                <div class="upcoming-deadlines">
+                    <h3>⚠️ Upcoming Deadlines (Next 7 Days)</h3>
+                    <div id="urgentDeadlines"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Enhanced Chatbot -->
+    <div id="chatbot-icon" class="chatbot-icon">
+        <i class="fas fa-comments"></i>
+        <span class="notification-badge">1</span>
+    </div>
+
+    <div id="chatbot-window" class="chatbot-window">
+        <div class="chatbot-header">
+            <div class="chatbot-controls">
+                <button id="voice-toggle" class="chatbot-control-btn" title="Voice Input">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <button id="language-toggle" class="chatbot-control-btn" title="Change Language">
+                    <i class="fas fa-language"></i>
+                </button>
+                <span>Career Mentor</span>
+                <button class="close-chatbot" id="close-chatbot-btn">&times;</button>
+            </div>
+            <div class="language-options" id="language-options">
+                <button data-lang="en">English</button>
+                <button data-lang="hi">हिन्दी</button>
+                <button data-lang="te">తెలుగు</button>
+                <button data-lang="ta">தமிழ்</button>
+            </div>
+        </div>
+        <div class="chatbot-body" id="chatbot-messages">
+            <div class="message bot-message">
+                <strong>🤖 CareerBot:</strong> Hello! I'm your Career Mentor. I can help you with:
+                <div class="chatbot-quick-options">
+                    <button class="chat-option" data-option="recommendations">📊 Get Recommendations</button>
+                    <button class="chat-option" data-option="quiz">🎯 Take Aptitude Test</button>
+                    <button class="chat-option" data-option="careers">💼 Explore Careers</button>
+                    <button class="chat-option" data-option="colleges">🏫 Find Colleges</button>
+                    <button class="chat-option" data-option="timeline">📅 Check Deadlines</button>
+                    <button class="chat-option" data-option="trending">🚀 Trending Courses</button>
+                </div>
+            </div>
+        </div>
+        <div class="chatbot-footer">
+            <div class="voice-feedback" id="voice-feedback">
+                <i class="fas fa-circle recording"></i> Listening...
+            </div>
+            <input type="text" id="chatbot-input" placeholder="Ask about careers, courses, colleges...">
+            <button id="chatbot-send-btn"><i class="fas fa-paper-plane"></i></button>
+            <button id="voice-input-btn" class="voice-btn"><i class="fas fa-microphone"></i></button>
+        </div>
+    </div>
+
+    <!-- Modal for adding custom events -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <h3>Add Custom Event</h3>
+            <form id="eventForm">
+                <div class="input-group">
+                    <label for="eventTitle">Event Title</label>
+                    <input type="text" id="eventTitle" required>
+                </div>
+                <div class="input-group">
+                    <label for="eventDate">Date</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="input-group">
+                    <label for="eventCategory">Category</label>
+                    <select id="eventCategory">
+                        <option value="custom">Custom</option>
+                        <option value="admissions">Admissions</option>
+                        <option value="exams">Exams</option>
+                        <option value="scholarships">Scholarships</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelEvent" class="login-button secondary">Cancel</button>
+                    <button type="submit" class="login-button">Add Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
